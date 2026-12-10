@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=70.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iface-linux"
+version = "5.4.0"
+description = "Linux terminal workflows for surface and interface modeling, VASP and Slurm"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = [
+  "numpy>=1.24,<3",
+  "pymatgen>=2024.5.1",
+  "matplotlib>=3.8",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: Scientific/Engineering :: Chemistry",
+]
+
+[project.scripts]
+iface = "app.main:main"
+
+[project.urls]
+Repository = "https://github.com/liruanlin-beep/iface-linux"
+Issues = "https://github.com/liruanlin-beep/iface-linux/issues"
+
+[tool.setuptools]
+packages = ["app", "app.core"]
+include-package-data = false

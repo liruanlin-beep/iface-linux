@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the software version and repository when using iface."
+type: software
+title: "iface for Linux"
+version: 5.4.0
+date-released: 2026-12-10
+url: "https://liruanlin-beep.github.io/iface-linux/"
+authors:
+  - name: "iface contributors"
+license: MIT
+repository-code: "https://github.com/liruanlin-beep/iface-linux"
+abstract: >-
+  A Linux terminal application for building atomic structures, matching surfaces
+  and interfaces, preparing and monitoring VASP workflows, and analyzing
+  scientific outputs. Reviewed DeepSeek plans can be replayed offline.
+keywords:
+  - VASP
+  - Linux
+  - surface and interface models

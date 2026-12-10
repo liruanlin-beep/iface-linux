@@ -1,0 +1,35 @@
+name: Linux terminal release
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build and install a terminal wheel
+        run: |
+          python -m pip install build
+          python -m build --wheel
+          python -m pip install dist/*.whl
+          (cd "$RUNNER_TEMP" && iface --version && iface --help)
+      - name: Test the selected source distribution
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          python terminal_release.py archive "$RUNNER_TEMP/iface.tar.gz"
+          tar -xzf "$RUNNER_TEMP/iface.tar.gz" -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/iface-linux-5.4.0"
+          python tools/verify_terminal.py --release-tree --report "$GITHUB_WORKSPACE/terminal-tests.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: terminal-results-${{ matrix.python }}
+          path: terminal-tests.json

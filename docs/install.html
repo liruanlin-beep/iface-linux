@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>安装教程 · iface</title><meta name="description" content="iface 5.4 的 Linux、Python、VASP 和 Slurm 环境准备及安装教程。"><link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head><body><header><nav><a class="brand" href="./">iface<small>LINUX / 5.4.0</small></a><div class="links"><a href="install.html" aria-current="page">安装</a><a href="guide.html">使用文档</a><a href="https://github.com/liruanlin-beep/iface-linux/tree/terminal-5.4">GitHub</a></div></nav></header><main class="wrap subpage article"><div class="eyebrow">INSTALLATION</div><h1>安装与环境配置</h1><p>推荐在独立 Python 环境中安装。终端版不依赖 Tk 图形桌面；计算集群需提供自己的 VASP、MPI、Slurm 和合法获得的 PAW 赝势。</p>
+<h2>环境要求</h2><div class="scroll"><table><thead><tr><th>组件</th><th>要求</th></tr></thead><tbody><tr><td>操作系统</td><td>Linux；使用 Bash 或兼容终端</td></tr><tr><td>Python</td><td>3.10 或更新版本，带 pip 与 venv</td></tr><tr><td>科学计算依赖</td><td>NumPy、pymatgen、Matplotlib；由安装命令解析依赖</td></tr><tr><td>真实 VASP 作业</td><td>已配置的 VASP、PAW 数据与所在集群的 Slurm 资源</td></tr><tr><td>AI 功能（可选）</td><td>可用的 DeepSeek API 服务及用户自己的 API 密钥</td></tr></tbody></table></div>
+<h2>创建 Python 环境</h2><div class="codebox"><div class="codehead">Linux shell<button class="copy" data-copy="env">复制</button></div><pre id="env"><code>python3 --version
+python3 -m venv ~/.venvs/iface
+source ~/.venvs/iface/bin/activate
+python -m pip install --upgrade pip</code></pre></div><p>若系统未安装 venv，请联系管理员安装对应发行版的 Python venv 软件包。使用学校或实验室允许的网络镜像，不需要以 root 身份安装 Python 包。</p>
+<h2>下载并安装源码</h2><div class="codebox"><div class="codehead">从 GitHub 安装<button class="copy" data-copy="repo">复制</button></div><pre id="repo"><code>git clone --branch terminal-5.4 --single-branch \
+  https://github.com/liruanlin-beep/iface-linux.git
+cd iface-linux
+python -m pip install .
+iface --version
+iface doctor</code></pre></div><p>也可以下载<a href="downloads/iface-linux-5.4.0.tar.gz" download>源码压缩包</a>并核对<a href="downloads/SHA256SUMS.txt">校验和</a>：</p><div class="codebox"><div class="codehead">解压安装<button class="copy" data-copy="archive">复制</button></div><pre id="archive"><code>tar -xzf iface-linux-5.4.0.tar.gz
+cd iface-linux-5.4.0
+python -m pip install .
+iface --help</code></pre></div>
+<h2>连接集群计算环境</h2><p>按照<a href="https://github.com/liruanlin-beep/iface-linux/blob/terminal-5.4/CLUSTER.md">集群配置说明</a>设置 VASP 可执行程序或 module、MPI 启动命令、Slurm 分区与账户，以及 PAW 赝势库。先读取生成的 INCAR、KPOINTS、POTCAR 和提交脚本，再决定是否提交。</p><div class="callout">软件负责工作流组织和结果解析。只有当所在集群具备相应许可、资源和调度配置时，才可实际启动 VASP 计算。</div>
+<h2>测试、更新与卸载</h2><div class="codebox"><div class="codehead">源码验证<button class="copy" data-copy="verify">复制</button></div><pre id="verify"><code>python tools/verify_terminal.py --release-tree \
+  --report terminal-validation.json
+iface --help</code></pre></div><p>更新时，在环境中拉取源码并重新执行 <code>python -m pip install .</code>；卸载用 <code>python -m pip uninstall iface-linux</code>。计算目录与 Python 环境分开保存。</p><h2>常见问题</h2><p><strong>找不到 iface 命令：</strong>确认当前已激活安装所用的虚拟环境。</p><p><strong>缺少 pymatgen 等模块：</strong>确认 <code>python -m pip</code> 与运行软件使用的是同一个解释器。</p><p><strong>Slurm 报资源不匹配：</strong>先检查节点核数、分区、账户与 MPI 参数，按照本集群实际配置修正请求。</p><p><a class="btn primary" href="guide.html">开始第一个算例</a></p></main><footer><div class="wrap footer-grid"><span>iface 5.4.0 · MIT License</span><a href="./">返回项目主页</a></div></footer></body></html>

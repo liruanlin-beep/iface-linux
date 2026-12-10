@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -eu
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+exec "${IFACE_PYTHON:-python3}" "$root/app/main.py" "$@"

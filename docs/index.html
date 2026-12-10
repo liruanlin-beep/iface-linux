@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="iface 5.4 Linux 终端工作流：表面与异质结建模、VASP 输入、Slurm 批量计算和可追溯结果读取。MIT 开源，提供安装教程和使用文档。"><title>iface · 表面与异质结计算工作流</title><link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head><body>
+<header><nav><a class="brand" href="./">iface<small>LINUX / 5.4.0</small></a><div class="links"><a href="install.html">安装</a><a href="guide.html">使用文档</a><a href="https://github.com/liruanlin-beep/iface-linux/tree/terminal-5.4">GitHub</a></div></nav></header>
+<main><div class="hero"><div class="wrap"><div class="hero-grid"><div><div class="eyebrow">OPEN-SOURCE · SCIENTIFIC WORKFLOWS</div><h1>表面与异质结的<br>Linux 计算工作台</h1><p>将结构生成、输入检查、Slurm 提交与结果读取连接起来。用英文编号菜单开始，也可用命令行组织批量任务。</p><div class="buttons"><a class="btn primary" href="install.html">安装 iface</a><a class="btn" href="downloads/iface-linux-5.4.0.tar.gz" download>下载 5.4.0 源码</a></div><p class="fine">Python ≥ 3.10 · MIT License · 无需图形桌面</p></div><div class="terminal"><div class="terminal-bar"><span>iface — terminal workbench</span><span>5.4.0</span></div><pre><span class="cmd">$ iface</span>
+  [2] Structures and models
+  [3] Inputs and submission
+  [4] Workflows
+  [5] Job center
+  [6] Results and exports
+  [7] DeepSeek assistant
+
+<span class="cmd">iface&gt; 303 runs/Al111</span>
+  CPU cores per calculation [12] &gt; 12
+<span class="dim">  Preview inputs before submission.</span></pre><div class="terminal-note">静态交互示意；此网页不会连接集群或提交作业。</div></div></div><div class="strip"><div><strong>晶面、层数与间距</strong><span>独立控制两侧结构参数</span></div><div><strong>参照薄片联动</strong><span>保留原子归属与参考关系</span></div><div><strong>核数由你选择</strong><span>按模型筛选后提交 Slurm</span></div><div><strong>结果可追溯</strong><span>结构、回执与收敛能量关联</span></div></div></div></div>
+<section><div class="wrap"><div class="eyebrow">WORKFLOW</div><h2>从模型准备到计算结果</h2><p class="lead">面向 VASP 的实际计算目录工作。电子结构计算由用户配置的 VASP 执行，iface 负责组织文件、检查输入和读取输出。</p><div class="flow"><article><span class="label">MODEL</span><h3>生成结构</h3><p>导入晶体结构，指定取向、层数与真空，生成表面和异质结候选。</p></article><article><span class="label">PREPARE</span><h3>检查输入</h3><p>准备 POSCAR、INCAR、KPOINTS 与 POTCAR，核对元素顺序和文件摘要。</p></article><article><span class="label">SUBMIT</span><h3>提交任务</h3><p>选择模型与 CPU 核数，预检资源后提交，并保存 Slurm 作业回执。</p></article><article><span class="label">READ</span><h3>核验结果</h3><p>读取能量、原子数、化学式、截面积及收敛标记，比较间距和层数。</p></article></div></div></section>
+<section class="tint"><div class="wrap split"><div><div class="eyebrow">QUICK START</div><h2>先在独立环境中安装</h2><p class="lead">软件依赖通过 Python 安装。集群上的 VASP、Slurm 和 PAW 赝势库需要由用户自行配置。</p><a class="btn" href="install.html">查看完整安装步骤</a></div><div><div class="codebox"><div class="codehead">Linux shell<button class="copy" data-copy="install-code">复制</button></div><pre id="install-code"><code>python3 -m venv ~/.venvs/iface
+source ~/.venvs/iface/bin/activate
+git clone --branch terminal-5.4 --single-branch \
+  https://github.com/liruanlin-beep/iface-linux.git
+cd iface-linux
+python -m pip install .
+iface --version
+iface doctor</code></pre></div><p class="fine">5.4 终端版位于 terminal-5.4 分支；旧图形版保持原有分支与版本记录。</p></div></div></section>
+<section id="documentation"><div class="wrap"><div class="eyebrow">DOCUMENTATION</div><h2>按任务查阅文档</h2><p class="lead">从最小算例开始，再根据所在集群的配置开展计算。用于发表的能量结果仍需独立做参数收敛检验。</p><div class="docgrid"><article class="doccard"><h3>Linux 与 Python 环境</h3><p>环境准备、安装、版本检查与常见问题。</p><a href="install.html">安装教程</a></article><article class="doccard"><h3>表面与异质结</h3><p>Al(111) 建模、独立层数、间距扫描与冻结参照。</p><a href="guide.html#models">建模指南</a></article><article class="doccard"><h3>提交与结果</h3><p>选择核数、预检、Slurm 状态与能量读取。</p><a href="guide.html#jobs">计算指南</a></article><article class="doccard"><h3>工作流与恢复</h3><p>组织计算依赖，检查任务阶段与失败记录。</p><a href="https://github.com/liruanlin-beep/iface-linux/blob/terminal-5.4/docs/WORKFLOW.md">工作流文档</a></article><article class="doccard"><h3>DeepSeek 接口</h3><p>使用自己的 API 密钥生成受约束的计划，审核后执行。</p><a href="guide.html#ai">AI 使用说明</a></article><article class="doccard"><h3>测试与复现</h3><p>运行终端回归测试，并核对软件和计算输出的验证范围。</p><a href="https://github.com/liruanlin-beep/iface-linux/blob/terminal-5.4/VALIDATION.md">验证文档</a></article></div></div></section>
+<section class="tint"><div class="wrap"><div class="license"><h3>MIT 开源许可</h3><div><p>iface 的源码和文档采用 MIT 许可证。使用、修改和再分发时，请保留原版权及许可声明。</p><p>VASP 可执行程序、POTCAR/PAW 数据和用户的 API 密钥不包含在发行包中。第三方 Python 依赖遵循各自的许可证。</p><a href="https://github.com/liruanlin-beep/iface-linux/blob/terminal-5.4/LICENSE">阅读完整许可证</a> · <a href="downloads/SHA256SUMS.txt">核对源码 SHA-256</a></div></div></div></section></main>
+<footer><div class="wrap footer-grid"><span>iface 5.4.0 · Linux terminal workflows</span><span><a href="https://github.com/liruanlin-beep/iface-linux/tree/terminal-5.4">源代码</a> · <a href="https://github.com/liruanlin-beep/iface-linux/issues">问题反馈</a> · MIT License</span></div></footer></body></html>

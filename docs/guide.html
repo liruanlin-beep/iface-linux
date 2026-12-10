@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>使用文档 · iface</title><meta name="description" content="iface 的表面建模、异质结扫描、核数选择、计算提交、结果读取及 DeepSeek 使用说明。"><link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head><body><header><nav><a class="brand" href="./">iface<small>LINUX / 5.4.0</small></a><div class="links"><a href="install.html">安装</a><a href="guide.html" aria-current="page">使用文档</a><a href="https://github.com/liruanlin-beep/iface-linux/tree/terminal-5.4">GitHub</a></div></nav></header><main class="wrap subpage article"><div class="eyebrow">USER GUIDE</div><h1>从建模到结果读取</h1><p>在计算项目所在目录启动 <code>iface</code>。菜单默认英文，操作编号和命令行调用指向相同功能；输入 <code>commands</code> 查看命令目录，<code>search slab</code> 搜索功能。</p>
+<h2 id="models">Al(111) 最小建模示例</h2><p>以下命令从发行包内的 Al 晶胞生成薄板、准备静态输入并检查文件。这是流程练习；示例参数不能替代目标物性的收敛性测试。</p><div class="codebox"><div class="codehead">在源码目录中运行<button class="copy" data-copy="al">复制</button></div><pre id="al"><code>./iface slab examples/Al/POSCAR --miller 1 1 1 \
+  --layers 3 --vacuum 12 --out models/Al111
+./iface view models/Al111/POSCAR
+./iface prepare models/Al111/POSCAR --preset static \
+  --mesh 3 3 1 --set ISMEAR=0 --set SIGMA=0.1 \
+  --set EDIFF=1e-6 --launcher slurm --out runs/Al111
+./iface check runs/Al111</code></pre></div><p>生成薄板后核对化学式、原子数、层数和真空。要计算表面能，还需准备与薄板相容的体相参考，单独的薄板总能不能直接得到表面能。</p>
+<h2>异质结层数与间距扫描</h2><p>菜单 <code>407</code> 用于输入两侧结构、Miller 指数、层数组合和间距，批量生成候选；<code>408</code> 调整已有界面的间距；<code>409</code> 选择模型提交；<code>410</code> 读取扫描与厚度比较。</p><p>结合结构与基底、薄膜参照应保留相同原子归属和能量设置。若两侧共享元素，单凭元素名不能区分原子属于哪一侧。完整步骤与参数见<a href="https://github.com/liruanlin-beep/iface-linux/blob/terminal-5.4/docs/JUNCTIONS.md">异质结指南</a>。</p>
+<h2 id="jobs">选择核数与提交</h2><div class="codebox"><div class="codehead">预检与实际提交<button class="copy" data-copy="submit">复制</button></div><pre id="submit"><code># 预览并验证资源请求
+./iface submit runs/Al111 --cores 12
+
+# 核对无误后才真正提交
+./iface submit runs/Al111 --cores 12 --execute</code></pre></div><p>编号菜单中输入 <code>303 runs/Al111</code>，可交互选择核数。<code>--cores 12</code> 为示例，可按队列资源和计算任务调整。提交后检查运行目录中的作业回执和 Slurm JobID。</p>
+<h2>读取状态和能量</h2><div class="codebox"><div class="codehead">作业回读<button class="copy" data-copy="read">复制</button></div><pre id="read"><code>./iface status runs/Al111
+./iface progress runs/Al111 --history 3
+./iface --json summary runs/Al111</code></pre></div><p>菜单 <code>601</code> 读取总能量、每原子能量、化学式、原子数、截面积和收敛标记。排队中的作业没有收敛能量；读取结果时应同时核对 OUTCAR 的能量来源、正常结束和电子/离子收敛状态。</p>
+<h2 id="ai">DeepSeek 辅助计划</h2><p>菜单 <code>701</code> 支持自然语言问题和计划，<code>702</code> 可辅助检查 INCAR。首次在线请求通过私密输入提示索取用户自己的 API 密钥。API 密钥不要写入仓库、截图和作业脚本。</p><p>计划使用受约束的操作结构，先保存、查看，再决定是否执行。真正的队列提交仍需要明确的执行与提交标志。完整命令、输入范围和离线重放方式见<a href="https://github.com/liruanlin-beep/iface-linux/blob/terminal-5.4/AI.md">AI 使用指南</a>。</p>
+<h2>更多文档</h2><ul><li><a href="https://github.com/liruanlin-beep/iface-linux/blob/terminal-5.4/SCIENCE.md">几何、表面能及科学后处理</a></li><li><a href="https://github.com/liruanlin-beep/iface-linux/blob/terminal-5.4/docs/WORKFLOW.md">工作流依赖与失败恢复</a></li><li><a href="https://github.com/liruanlin-beep/iface-linux/blob/terminal-5.4/VALIDATION.md">测试和验证范围</a></li></ul><div class="callout">对用于论文的结果，请独立验证晶面、终止面、层数、真空、k 点、截断能和磁性等设置，并保存原始输入与收敛输出。</div></main><footer><div class="wrap footer-grid"><span>iface 5.4.0 · MIT License</span><a href="./">返回项目主页</a></div></footer></body></html>

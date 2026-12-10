@@ -1,0 +1,13 @@
+include README.md QUICKSTART.md FEATURE_PARITY.md AI.md CLUSTER.md SCIENCE.md OPERATIONS.md
+include LICENSE NOTICE.md CHANGELOG.md CITATION.cff VALIDATION.md
+include pyproject.toml setup.py terminal_release.py install.sh iface MANIFEST.in
+include app/*.py app/core/*.py
+include tests/test_*.py
+include tools/verify_terminal.py
+include examples/Al/POSCAR
+include docs/WORKFLOW.md docs/JUNCTIONS.md
+prune app/ui
+prune app/resources
+prune docs/screenshots
+prune docs/validation
+global-exclude __pycache__ *.py[cod] *.ico
